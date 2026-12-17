@@ -95,6 +95,7 @@
     .signup .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
     .pricing{margin:var(--sp-4) 0;border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-6)}
     .pricing h3{margin:0 0 4px}
+    .pricing summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     .pricing .calc{margin-top:var(--sp-4)}
     .mail{font-weight:800;font-size:clamp(20px,3vw,28px);word-break:break-all}
     @media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
@@ -232,8 +233,8 @@
           <p>You choose 4 days, or the full 6 day program.</p>
           <p>You pay about $1,000 to $1,200 for 4 days in a full pod of six.</p>
           <p>Ready to plan? <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Ski%20Prep%20dates&amp;body=Group%20size%3A%20%0ASki%20level%3A%20%0ADays%20that%20work%3A%20">Contact us to set your dates</a>.</p>
-          <div class="pricing">
-            <h3 id="calc-h">Your price by pod size</h3>
+          <details class="pricing">
+            <summary><h3 id="calc-h" style="display:inline">Pricing details by pod size</h3></summary>
             <p class="note">Your pod shares the camp price, so your price depends on pod size and the days you ski.</p>
             <div class="calc">
               <div>
@@ -250,12 +251,11 @@
                   <div><b id="pd">$0</b>per person, per day</div>
                   <div><b id="tot">$0</b>whole pod</div>
                 </div>
-                <p class="note">Cost per person by pod size. Tap a row.</p>
-                <div class="bars" id="bars"></div>
+                <div class="bars" id="bars" hidden></div>
                 <noscript><p class="note">Turn on JavaScript to see prices by pod size, or email coachalexboss@gmail.com for your price.</p></noscript>
               </div>
             </div>
-          </div>
+          </details>
           <form class="signup" id="signup" novalidate>
             <h3>Join the waitlist</h3>
             <div class="fields">
