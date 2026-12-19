@@ -102,6 +102,28 @@
     .next b{color:var(--ink)}
     .share{color:var(--muted);margin:0 0 var(--sp-2)}
     .mail{font-weight:700;overflow-wrap:anywhere}
+    .dream{position:relative;min-height:calc(100svh - 61px);margin:-1.25rem -1.25rem var(--sp-8);display:grid;align-items:center;overflow:hidden;background:#0b0e13}
+    .dream img{position:absolute;top:0;right:0;width:58%;height:100%;object-fit:cover;object-position:center 45%}
+    .dream::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0e13 0%,#0b0e13 42%,rgba(11,14,19,.6) 54%,rgba(11,14,19,.12) 74%,rgba(11,14,19,0) 100%);z-index:1}
+    .dream-copy{position:relative;z-index:2;width:100%;max-width:1080px;margin:0 auto;padding:var(--sp-8) 1.25rem;display:grid;gap:var(--sp-4);justify-items:start}
+    .dream-copy>*{max-width:600px;margin:0}
+    .dream-brand{font-weight:800;font-size:clamp(1.2rem,2.2vw,1.6rem);color:var(--cta);letter-spacing:.01em}
+    .dream h1{text-align:left;font-weight:800;font-size:clamp(2.8rem,6.6vw,5.4rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+    .dream-lead{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--ink);line-height:1.45}
+    .dream .btn{min-height:54px;padding:14px 28px;font-size:var(--text-lg);margin-top:var(--sp-2)}
+    .dream-cap{position:absolute;right:14px;bottom:10px;z-index:2;margin:0;font-size:var(--text-xs);color:rgba(255,255,255,.75)}
+    @media(max-width:820px){
+      .dream{align-items:end;min-height:calc(100svh - 61px)}
+      .dream img{width:100%;object-position:55% 40%}
+      .dream::before{background:linear-gradient(180deg,rgba(11,14,19,.15) 0%,rgba(11,14,19,.45) 40%,rgba(11,14,19,.92) 72%,#0b0e13 100%)}
+      .dream-copy{padding-bottom:var(--sp-8)}
+      .dream-cap{top:10px;bottom:auto}
+    }
+    .glance{text-align:center;display:grid;justify-items:center;gap:var(--sp-3)}
+    .glance h2{color:var(--cta);margin:0;max-width:24ch}
+    .glance .sub{margin:0}
+    .glance .facts{width:100%;max-width:720px;text-align:left}
+    .glance p{margin:0}
     .credits{font-size:var(--text-xs);color:var(--muted)}
   </style>
   <script type="application/ld+json">
@@ -131,37 +153,39 @@
   <div class="page">
 
     <main class="main" id="main">
+      <section class="dream" aria-label="Introduction">
+        <img src="/images/coach/cliff-frontflip-close.webp" width="900" height="1200" alt="Coach Alex Boss airs off a rock band above a steep, treed snow face" fetchpriority="high">
+        <div class="dream-copy">
+          <p class="dream-brand">Alaska Heli Ski Prep.</p>
+          <h1>Make your Heli Ski Dream Come True</h1>
+          <p class="dream-lead">A 4 day off piste ski camp in Vail, Colorado that gets you and your group ready for heli skiing.</p>
+          <a class="btn" href="#signup">Plan your group's camp</a>
+        </div>
+        <p class="dream-cap">Coach Alex Boss in Vail</p>
+      </section>
       <div class="wrap">
-        <section class="hero" aria-label="Introduction">
-          <div class="copy">
-          <span class="kicker">Heli ski prep camp · Vail, Colorado</span>
-          <h1><span class="h1-brand">Alaska Heli Ski Prep.</span> Make your Heli Ski Dream Come True</h1>
-          <p class="lead">A 4 day off piste ski camp in Vail that gets you and your group ready for heli skiing. For your first heli trip, or bigger lines on your next one.</p>
-          <p class="tag">Don't spend your Alaska heli ski days on the learning curve.</p>
-          <div class="ctas"><a class="btn" href="#signup">Plan your group's camp</a><a class="btn ghost" href="/how-good-do-you-need-to-be-to-heli-ski/">Am I ready?</a></div>
+        <section class="glance" aria-labelledby="glance-h">
+          <h2 id="glance-h">Don't spend your Alaska heli ski days on the learning curve.</h2>
+          <p class="sub">For your first heli trip, or bigger lines on your next one.</p>
           <ul class="facts" aria-label="Camp at a glance">
             <li><b>4 or 6 days</b>Off piste, steeps and powder</li>
             <li><b>Six at most</b>Skiers per coach</li>
             <li><b>Your group</b>Any size, your dates</li>
           </ul>
-          </div>
-          <figure>
-            <img src="/images/coach/cliff-frontflip-close.webp" width="900" height="1200" alt="A skier airs off a rock band above a steep, treed snow face" fetchpriority="high">
-            <figcaption>Coach Alex Boss on a steep line in Vail. Most heli terrain is wide open powder.</figcaption>
-          </figure>
+          <p><a class="btn ghost" href="/how-good-do-you-need-to-be-to-heli-ski/">Am I ready for heli skiing?</a></p>
         </section>
 
         <nav class="journey" aria-label="The heli ski journey">
-          <a href="#stage-1"><span>Stage 1</span>"That's not for me"</a>
-          <a href="#stage-2"><span>Stage 2</span>"I see how that could be for me"</a>
-          <a href="#stage-3"><span>Stage 3</span>"I am willing and able to do this"</a>
+          <a href="#stage-1"><span>1. The truth</span>Heli skiing is closer than you think</a>
+          <a href="#stage-2"><span>2. The day</span>Imagine your heli ski day</a>
+          <a href="#stage-3"><span>3. The plan</span>Ready for your heli trip</a>
         </nav>
 
         <section class="panel stage" id="stage-1" aria-labelledby="s1-h">
           <figure><picture><source type="image/webp" srcset="/images/stock-steep-couloir.webp"><img src="/images/stock-steep-couloir.jpg" width="1280" height="480" alt="Skiers drop into a steep, narrow couloir between rock towers" loading="lazy" decoding="async" style="object-position:58% center"></picture><figcaption>What most people picture: steep, narrow and rocky. Photo: GloecklThomas on <a href="https://pixabay.com/photos/to-ski-freeriding-steep-slope-208435/" rel="noopener">Pixabay</a>.</figcaption></figure>
           <div>
-            <span class="stage-n">Stage 1</span>
-            <h2 id="s1-h">"That's not for me"</h2>
+            <span class="stage-n">The truth</span>
+            <h2 id="s1-h">Heli skiing is closer than you think</h2>
             <ul class="doubts-list">
               <li>"I don't want to ski on death mountain."</li>
               <li>"I'm not good enough to go heli skiing."</li>
@@ -178,9 +202,8 @@
         <section class="panel stage flip" id="stage-2" aria-labelledby="s2-h">
           <figure><picture><source type="image/webp" srcset="/images/stock-powder-field.webp"><img src="/images/stock-powder-field.jpg" width="1280" height="960" alt="A skier carves a line down a wide, open powder slope while the group waits on the ridge" loading="lazy" decoding="async" style="object-position:62% center"></picture><figcaption>What a lot of heli terrain looks like: wide, open powder. Photo: talentbuddyev on <a href="https://pixabay.com/photos/heliskiing-canada-deep-snow-driving-1974016/" rel="noopener">Pixabay</a>.</figcaption></figure>
           <div>
-            <span class="stage-n">Stage 2</span>
-            <h2 id="s2-h">"I see how that could be for me"</h2>
-            <h3>Imagine your heli ski day</h3>
+            <span class="stage-n">The day</span>
+            <h2 id="s2-h">Imagine your heli ski day</h2>
             <p>You wake up and eat breakfast while your gear is loaded onto the helicopter. The sun comes up and you ski run after run with your family on a vast powder field, often six to ten a day, depending on the operator and the weather. Or go full "no friends on a pow day" and get dropped on a spine while a guide looks out for you and your crew. You eat lunch in the field.</p>
             <p>By late March and April, Alaska's days run long, with sunset around 8 to 9 pm, so there's time left after skiing to enjoy the lodge. When the helicopters can't fly, many lodges have spas, saunas, snowshoeing and more to recharge you through the week.</p>
             <h3 style="margin-top:var(--sp-6)">Anyone can become a heli skier</h3>
@@ -198,8 +221,8 @@
         <section class="panel stage" id="stage-3" aria-labelledby="s3-h">
           <figure><picture><source type="image/webp" srcset="/images/coaches-alex-vaughn.webp"><img src="/images/coaches-alex-vaughn.jpg" width="1200" height="1600" alt="Coaches Alex Boss and Vaughn Stoufflet smiling in helmets and goggles on a snowy ridge" loading="lazy" decoding="async" style="object-position:center 80%"></picture><figcaption>Your coaches: Alex (left) and Vaughn (right).</figcaption></figure>
           <div>
-            <span class="stage-n">Stage 3</span>
-            <h2 id="s3-h">"I am willing and able to do this"</h2>
+            <span class="stage-n">The plan</span>
+            <h2 id="s3-h">Ready for your heli trip</h2>
             <p>You know you are ready to make the most of a heli ski trip when:</p>
             <ul class="ready">
               <li>You can ski ungroomed black diamond terrain with control in most conditions</li>
