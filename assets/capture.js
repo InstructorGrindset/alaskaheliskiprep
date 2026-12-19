@@ -9,10 +9,10 @@
       em.removeAttribute('aria-invalid');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){em.setAttribute('aria-invalid','true');em.focus();msg.textContent='Enter a valid email.';return}
       if(f.elements.website&&f.elements.website.value)return;
-      var d=new URLSearchParams({email:v,consent:'yes',group:'Tips list',when:'Email list from '+location.pathname,name:''});
+      var d=new URLSearchParams({email:v,consent:'yes',group:'Newsletter',when:'Newsletter from '+location.pathname,name:''});
       btn.disabled=true;msg.textContent='Sending';
       fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d}).then(function(){
-        f.innerHTML='<p class="capture-done"><b>You\'re in.</b> Watch your inbox for heli ski prep tips from Alex at coachalexboss@gmail.com.</p>';
+        f.innerHTML='<p class="capture-done"><b>You\'re signed up.</b> Watch your inbox for our newsletter from coachalexboss@gmail.com.</p>';
       }).catch(function(){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will add you.';btn.disabled=false});
     });
   });
