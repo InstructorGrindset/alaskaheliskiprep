@@ -68,3 +68,10 @@ ul,ol{margin:0 0 1em;padding-left:22px}li{margin:6px 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .capture-done{margin:0}
 .capture-msg:empty{display:none}
+/* FAQ accordions on guide pages */
+.panel.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.panel.faq details:last-child{border-bottom:0}
+.panel.faq summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.panel.faq summary::after{content:"+";color:var(--blue);font-size:1.3rem;line-height:1}
+.panel.faq details[open] summary::after{content:"\2013"}
+.panel.faq details p{margin:10px 0 0;color:var(--soft)}
