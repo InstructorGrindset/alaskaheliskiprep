@@ -45,3 +45,16 @@ ul,ol{margin:0;padding-left:20px}li{margin:6px 0;color:var(--muted)}
 .guide-cta{display:grid;gap:var(--sp-3);border-color:var(--cta)}
 .guide-cta h2{margin:0}
 .article header{display:grid;gap:10px}
+/* Email capture */
+.capture-box{display:grid;gap:var(--sp-3);border-color:var(--cta)}
+.capture-box h2{margin:0}
+.capture-box>p{margin:0;color:var(--muted);max-width:60ch}
+.capture{display:grid;gap:8px}
+.capture .row{display:flex;flex-wrap:wrap;gap:10px}
+.capture input[type=email]{flex:1 1 240px;min-height:48px;padding:8px 12px;border-radius:var(--r-md);border:1.5px solid var(--line);background:#0b0e13;color:var(--ink);font:inherit;font-size:16px}
+.capture input[aria-invalid=true]{border-color:#f87171}
+.capture .btn{justify-self:auto}
+.capture .fine{font-size:var(--text-xs);color:var(--muted);margin:0}
+.capture .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.capture-done{margin:0;color:var(--ink)}
+.capture-msg:empty{display:none}
