@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/global.css?v=1">
-  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
   <style>
     .hero{padding:var(--sp-8) 0 var(--sp-4);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp-8);align-items:center}
     .hero .copy{display:grid;gap:var(--sp-4)}
@@ -233,6 +233,16 @@
           </div>
         </section>
 
+<section class="panel capture-box" aria-labelledby="cap-h-home">
+          <h2 id="cap-h-home">Not ready to plan yet? Get heli ski prep tips</h2>
+          <p>Short emails from Alex on getting ready for your heli trip: how to train, what to pack and what to ask your operator. A few emails a season.</p>
+          <form class="capture" novalidate>
+            <div class="row"><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Send me tips</button></div>
+            <p class="fine">You can unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+            <p class="note capture-msg" role="status"></p>
+          </form>
+        </section>
+
         <section class="panel" aria-labelledby="days-h">
           <span class="stage-n">The camp</span>
           <h2 id="days-h">Four days that get you heli ready</h2>
@@ -359,5 +369,6 @@
   }
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d24551249058441980529202c2dbb9a0"}'></script>
+  <script src="/assets/capture.js" defer></script>
 </body>
 </html>
