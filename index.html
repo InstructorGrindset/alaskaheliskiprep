@@ -72,6 +72,18 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 blockquote{margin:0;text-align:center;max-width:760px;margin-inline:auto}
 blockquote p{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;line-height:1.4}
 blockquote cite{font-style:normal;color:var(--soft)}
+.say-h{text-align:center}
+.coach-lede{font-size:1.15rem;color:var(--soft);margin:0 0 24px;max-width:40em}
+.says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:24px}
+.says blockquote p{font-size:clamp(1.1rem,1.8vw,1.3rem)}
+@media(max-width:760px){.says{grid-template-columns:minmax(0,1fr)}}
+.aw-h{margin:40px 0 14px}
+.awards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.awards li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:16px;background:#fff}
+.awards svg{flex:none;color:var(--blue)}
+.awards span{color:var(--soft)}
+.awards b{display:block;color:var(--ink)}
+@media(max-width:760px){.awards{grid-template-columns:minmax(0,1fr)}}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:800;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::after{content:"+";color:var(--blue);font-size:1.4rem;line-height:1}
@@ -130,7 +142,7 @@ details p{margin:12px 0 0;color:var(--soft)}
 <div class="hero">
   <div class="txt">
     <h1>Make your Heli Ski Dream Come True</h1>
-    <p class="lead">We run a 4 day off piste ski camp in Vail, Colorado that gets you and your group ready for heli skiing. It works for your first heli trip and for bigger lines on your next one.</p>
+    <p class="lead">You have pictured your first heli run. We help you arrive ready for it. Our 4 day off piste ski camp in Vail, Colorado prepares you and your group for your first heli trip or for bigger lines on your next one.</p>
     <div class="acts"><a class="btn" href="#plan">Plan your group's camp</a><a class="btn line" href="#ready">Am I ready?</a></div>
   </div>
   <figure><img fetchpriority="high" src="/images/home/hero.jpg" width="895" height="1081" alt="A skier stands on a snowy summit with arms raised as the sun sets behind the peaks"></figure>
@@ -152,6 +164,7 @@ details p{margin:12px 0 0;color:var(--soft)}
       <li>"Only pro skiers do that."</li>
       <li>"My family wouldn't like it."</li>
     </ul>
+    <p>If you have thought any of these, you are in good company.</p>
     <p>We have all seen the pros skiing crazy steeps and sharp spines, getting hit by their sluff and tumbling down huge mountainsides, and thought "yup, that's not for me."</p>
     <p>The truth is, heli skiing has become more accessible, more family friendly and safer. Many lodges ski wide, mellow powder fields as well as steeps, and the views are astonishing. If you can link turns on variable black diamond terrain, you may be closer to heli skiing than you think.</p>
     <p>Still unsure? Alex and Vaughn will ski with you, see where you are and coach you, so you don't spend your heli ski holiday on the learning curve.</p>
@@ -188,6 +201,7 @@ details p{margin:12px 0 0;color:var(--soft)}
 
 <section id="coaches"><div class="in">
   <h2 id="coach-h">Your coaches</h2>
+  <p class="coach-lede">You bring the dream. Alex and Vaughn bring the plan and the coaching that get you there.</p>
   <div class="coaches">
     <div class="coach">
       <img loading="lazy" decoding="async" src="/images/home/alex.jpg" width="800" height="970" alt="Portrait of Coach Alex Boss smiling in a helmet and goggles">
@@ -200,10 +214,20 @@ details p{margin:12px 0 0;color:var(--soft)}
       <p>Vaughn grew up in Vail and knows the mountain like the back of his hand. He is an expert PSIA-AASI certified ski and snowboard instructor with 12 years of experience at Vail. In the winter, he teaches people of all levels how to ski without fear. In the summer, he is a professional fishing and hunting guide. When he is not sending 80-foot backflips off the cornice into Iron Mask, you can catch him lending a helping hand around the community.</p>
     </div>
   </div>
+  <h3 class="aw-h">Coach Alex's awards</h3>
+  <ul class="awards" aria-label="Coach Alex Boss awards and credentials">
+    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>PSIA-AASI Freestyle Specialist 3</b>The highest freestyle level PSIA-AASI awards, plus alpine and children's certifications</span></li>
+    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>Competitive freeride coach</b>At the legendary Expedition Kirkwood freeride school</span></li>
+    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>Kirkwood Biggest Boss award</b>Its first and only recipient</span></li>
+  </ul>
 </div></section>
 
 <section class="band"><div class="in">
-  <blockquote><p>"His processes for keeping himself and his students safe and happy are unmatched."</p><cite>Garrett Gust, ski instructor, Kirkwood, on Alex</cite></blockquote>
+  <h2 class="say-h">What people say about Alex's coaching</h2>
+  <div class="says">
+    <blockquote><p>"His processes for keeping himself and his students safe and happy are unmatched. … It is amazing to see how deep his well of knowledge truly is."</p><cite>Garrett Gust, ski instructor, Kirkwood</cite></blockquote>
+    <blockquote><p>"No teacher or coach that she has ever had takes as much time to develop relationships with the athletes as he does."</p><cite>Parent of a youth racer Alex coached</cite></blockquote>
+  </div>
 </div></section>
 
 <section id="faq"><div class="in faq">
