@@ -76,6 +76,12 @@ blockquote cite{font-style:normal;color:var(--soft)}
 .simple{margin:0 0 1.2em;padding-left:1.2em}
 .simple li{margin:.35em 0;color:var(--soft)}
 .cta-row{margin:1.6em 0 0}
+.callbox{max-width:760px}
+.callbox .row{display:flex;gap:16px;flex-wrap:wrap;margin:1em 0}
+.callbox .row label{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.callbox input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.callbox .hp{position:absolute;left:-9999px}
+
 .says+.cta-row{text-align:center}
 .hero .offer{font-weight:600;margin:0 0 1.2em}
 .hero .next-line{margin:.8em 0 .3em;font-size:.95rem;color:var(--soft)}
@@ -155,7 +161,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     <p class="offer">We run 4 or 6 day off piste ski camps in Vail, Colorado. Alex or Vaughn coaches your group privately, in pods of up to six.</p>
     <div class="acts"><a class="btn" href="#signup">Book your camp now!</a></div>
     <p class="next-line">Tell us about your group in about a minute. Alex emails you a camp plan and a price.</p>
-    <p class="quiet"><a href="/how-good-do-you-need-to-be-to-heli-ski/">Not ready yet? Take the free readiness check.</a></p>
+    <p class="quiet"><a href="#call">Not ready yet? Get a 10 minute call with Alex.</a></p>
   </div>
   <figure><img fetchpriority="high" src="/images/home/hero.jpg" width="895" height="1081" alt="A skier stands on a snowy summit with arms raised as the sun sets behind the peaks"></figure>
 </div>
@@ -212,7 +218,7 @@ details p{margin:12px 0 0;color:var(--soft)}
       <li>Lift tickets are easy. Buy them online a few days before your trip and they live on your phone in the My Epic app, which scans you through the lift gate hands free. If you already have an Epic Pass, check that it covers Vail on your dates.</li>
     </ul>
     <a class="btn" href="#signup">Book your camp now!</a>
-    <p class="quiet"><a href="/how-good-do-you-need-to-be-to-heli-ski/">Not ready yet? Take the free readiness check.</a></p>
+    <p class="quiet"><a href="#call">Not ready yet? Get a 10 minute call with Alex.</a></p>
   </div>
 </div></section>
 
@@ -288,7 +294,7 @@ details p{margin:12px 0 0;color:var(--soft)}
       <li><b>3. Ski your camp in Vail.</b> You pick your dates and ski 4 or 6 days with Alex or Vaughn. Your on snow days are Vail Ski &amp; Snowboard School private lessons.</li>
       <li><b>4. Go heli skiing ready.</b> You arrive at your heli trip ready to ski the terrain you came for.</li>
     </ol>
-    <p class="quiet"><a href="/how-good-do-you-need-to-be-to-heli-ski/">Not ready yet? Take the free readiness check.</a></p>
+    <p class="quiet">Want to check your skiing first? <a href="/how-good-do-you-need-to-be-to-heli-ski/">Take the free readiness check.</a></p>
     <p><b>Contact us now!</b> Have a question first? Email Alex and he replies personally: <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Ski%20Prep%20question">coachalexboss@gmail.com</a></p>
     <p class="share">Planning with friends? <a href="mailto:?subject=Heli%20ski%20prep%20camp%20in%20Vail&amp;body=Thought%20of%20you%20for%20this%3A%20https%3A%2F%2Falaskaheliskiprep.com%2F">Send them this page</a>.</p>
   </div>
@@ -306,6 +312,20 @@ details p{margin:12px 0 0;color:var(--soft)}
             <button class="btn" type="submit">Start my booking</button>
             <p class="note" id="signup-msg" role="status"></p>
           </form>
+</div></section>
+
+<section id="call"><div class="in callbox">
+  <h2>Everything you need to know in a 10 minute call.</h2>
+  <p>Not ready yet? Leave your number. Alex calls you within 72 hours, and leaves a voicemail if he misses you.</p>
+  <form id="callform" novalidate>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="row">
+      <label>First name (optional)<input name="name" autocomplete="given-name" maxlength="60"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
+    </div>
+    <button class="btn" type="submit">Get my 10 minute call</button>
+    <p class="note" id="call-msg" role="status">Alex uses your number only for this call. <a href="/privacy/">Privacy</a></p>
+  </form>
 </div></section>
 
 <section><div class="in news">
@@ -348,5 +368,22 @@ details p{margin:12px 0 0;color:var(--soft)}
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d24551249058441980529202c2dbb9a0"}'></script>
   <script src="/assets/capture.js?v=3" defer></script>
+  <script>
+  {
+    const EP='https://script.google.com/macros/s/AKfycbwkKleThIxTpsrwoYxVoLYaksC65hlq7hMRcPr4X2yDtT1X_Ts65dso-YA1tgdcQbHUjQ/exec';
+    const f=document.getElementById('callform'),msg=document.getElementById('call-msg');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=new FormData(f),ph=f.elements.phone,v=String(d.get('phone')||'').trim();
+      ph.removeAttribute('aria-invalid');
+      if(!/^[0-9+().\-\s]{7,30}$/.test(v)||v.replace(/\D/g,'').length<7){ph.setAttribute('aria-invalid','true');ph.focus();msg.textContent='Enter a phone number Alex can call.';return}
+      d.append('kind','call');
+      const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending';
+      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.innerHTML='<h3>Thanks, Alex will call you</h3><p class="done">Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail.</p>';return}
+      catch(err){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will call you.'}
+      finally{b.disabled=false}
+    });
+  }
+  </script>
 </body>
 </html>
