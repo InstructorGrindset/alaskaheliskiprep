@@ -43,9 +43,11 @@
   }
   function step3(have){
     const miss=data.items.filter(i=>!have.includes(i.id)),b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">Check your inbox</h2><p>Your manual and your results are on their way.</p>`+
-      (miss.length?`<p><b>Here is what we will work on together:</b></p><ul>${miss.slice(0,3).map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. The camp sharpens all of it, so you ski your heli days with energy to spare.</p>')+
-      '<p><b>Ski parallel? Book the camp. Period.</b></p><p><a class="btn" href="/#call">Get my 10 minute call with Alex</a></p><p class="note"><a href="/#signup">Or book your camp now</a></p>';
+    const q1=!have.includes('q1');
+    b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2><p>Check your inbox. Your manual and your results are on their way.</p>`+
+      (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
+      (q1?'<p><b>The best first step is a private lesson with Alex.</b></p>':'<p><b>Ski parallel? Book the camp. Period.</b></p>')+
+      '<p><a class="btn" href="/#call">Get my 10 minute call with Alex</a></p>'+(q1?'':'<p class="note"><a href="/#signup">Or book your camp now</a></p>');
     b.scrollTop=0;b.querySelectorAll('a[href*="#"]').forEach(a=>a.onclick=()=>dlg.close());
   }
   async function open(force){
