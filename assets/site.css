@@ -30,7 +30,8 @@ ul,ol{margin:0 0 1em;padding-left:22px}li{margin:6px 0}
 .top nav{display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px}
 .top nav a{color:var(--ink);text-decoration:none}
 .top nav a:hover,.top nav a[aria-current=page]{color:var(--blue)}
-.top nav .btn{color:#fff;min-height:40px;padding:8px 18px}
+.top nav .btn{color:#fff;min-height:40px;padding:8px 18px;white-space:nowrap}
+@media(max-width:420px){.top nav .btn{font-size:14px;padding:8px 12px}.top .logo img{width:118px}}
 @media(max-width:900px){.top nav a:not(.btn){display:none}.top .logo img{width:130px}.util span{display:none}}
 /* Footer */
 .sitefoot{background:var(--foot);color:#cfd6dd;padding:56px 0 32px;font-size:15px}
