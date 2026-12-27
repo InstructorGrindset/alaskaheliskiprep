@@ -10,7 +10,7 @@
 .rc .bx{padding:24px 24px 20px;max-height:80vh;overflow:auto}
 .rc h2{margin:0 36px .4em 0;font-size:1.4rem}.rc .x{position:absolute;top:10px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;padding:6px 10px;color:var(--ink,#1b1f24)}
 .rc ul{list-style:none;padding:0;margin:1em 0}.rc li{margin:.6em 0}.rc label.ck{display:flex;gap:10px;align-items:flex-start}
-.rc input[type=checkbox]{margin-top:.3em;width:20px;height:20px;flex:none}.rc input[type=email]{font:inherit;width:100%;padding:10px 12px;border:1px solid #ccd;border-radius:6px;margin:.4em 0 .8em}
+.rc input[type=checkbox]{margin-top:.3em;width:20px;height:20px;flex:none}.rc select,.rc input[name=first],.rc input[type=email]{display:block;font:inherit;width:100%;padding:10px 12px;border:1px solid #ccd;border-radius:6px;margin:.4em 0 .8em;box-sizing:border-box}
 .rc .note{font-size:.9rem;color:var(--soft,#555)}.rc .btn{margin-top:.4em}
 @media(max-width:640px){.rc{margin:auto 0 0;width:100%;max-width:none;border-radius:14px 14px 0 0}.rc .bx{max-height:75vh}}`;
   async function load(){if(data)return data;data=await (await fetch('/assets/readiness.json')).json();return data}
@@ -24,26 +24,29 @@
   }
   function step1(){
     const b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">${data.title}</h2><p>${data.intro}</p><form><ul>${data.items.map(i=>`<li><label class="ck"><input type="checkbox" name="${i.id}"> <span>${i.q}</span></label></li>`).join('')}</ul><button class="btn" type="submit">See my results</button></form>`;
-    b.querySelector('form').onsubmit=e=>{e.preventDefault();const have=data.items.filter(i=>e.target.elements[i.id].checked).map(i=>i.id);step2(have)};
-  }
-  function step2(have){
-    const b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">Where should Alex send your results?</h2><p>You get your results here right away. Alex emails you the full camp manual, with what to work on for your answers.</p><form novalidate><label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label><label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Email me my manual and heli ski prep tips. I can ask to be removed any time. <a href="/privacy/">Privacy</a></span></label><button class="btn" type="submit">Get my results</button><p class="note" role="status"></p></form>`;
+    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    b.innerHTML=`<h2 id="rc-h">${data.title}</h2><p>${data.intro}</p><form novalidate><ul>${data.items.map(i=>`<li><label class="ck"><input type="checkbox" name="${i.id}"> <span>${i.q}</span></label></li>`).join('')}</ul>
+<label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+<label>When is your trip? (optional)<select name="month"><option value="">Choose</option>${months.map(m=>`<option>${m}</option>`).join('')}<option>Not booked yet</option></select></label>
+<label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Email me my manual, my results and heli ski prep tips. I can unsubscribe any time. <a href="/privacy/">Privacy</a></span></label>
+<button class="btn" type="submit">${data.button}</button><p class="note" role="status"></p></form>`;
     const f=b.querySelector('form'),m=f.querySelector('[role=status]');
-    f.onsubmit=async e=>{e.preventDefault();const em=f.elements.email.value.trim();
+    f.onsubmit=async e=>{e.preventDefault();
+      const first=f.elements.first.value.trim(),em=f.elements.email.value.trim();
+      if(!first){m.textContent='Enter your first name.';f.elements.first.focus();return}
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Enter a valid email.';f.elements.email.focus();return}
       if(!f.elements.consent.checked){m.textContent='Tick the box so Alex can email you.';return}
-      const miss=data.items.filter(i=>!have.includes(i.id)).map(i=>i.id);
-      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'readiness',email:em,consent:'yes',have:have.join(','),miss:miss.join(','),page:location.pathname})})}catch(err){}
-      step3(have)};
+      const have=data.items.filter(i=>f.elements[i.id].checked).map(i=>i.id),miss=data.items.filter(i=>!have.includes(i.id)).map(i=>i.id);
+      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'readiness',name:first,email:em,month:f.elements.month.value,consent:'yes',have:have.join(','),miss:miss.join(','),page:location.pathname})})}catch(err){}
+      localStorage.setItem(SENT,'1');step3(have)};
   }
   function step3(have){
     const miss=data.items.filter(i=>!have.includes(i.id)),b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">${miss.length?'Here is what we will work on':'You are ready for the camp'}</h2>`+
-      (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every line. The camp sharpens all of it, so you ski your heli days with energy to spare.</p>')+
-      '<p><b>Ski parallel? Book the camp. Period.</b> Your manual is on its way to your inbox.</p><p><a class="btn" href="#call">Get my 10 minute call with Alex</a></p><p class="note"><a href="#signup">Or book your camp now</a></p>';
-    b.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>dlg.close());
+    b.innerHTML=`<h2 id="rc-h">Check your inbox</h2><p>Your manual and your results are on their way.</p>`+
+      (miss.length?`<p><b>Here is what we will work on together:</b></p><ul>${miss.slice(0,3).map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. The camp sharpens all of it, so you ski your heli days with energy to spare.</p>')+
+      '<p><b>Ski parallel? Book the camp. Period.</b></p><p><a class="btn" href="/#call">Get my 10 minute call with Alex</a></p><p class="note"><a href="/#signup">Or book your camp now</a></p>';
+    b.scrollTop=0;b.querySelectorAll('a[href*="#"]').forEach(a=>a.onclick=()=>dlg.close());
   }
   async function open(force){
     if(busy||(!force&&(localStorage.getItem(K)||localStorage.getItem(SENT))))return;
