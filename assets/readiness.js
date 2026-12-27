@@ -46,11 +46,11 @@
     const miss=data.items.filter(i=>!have.includes(i.id)),b=dlg.querySelector('.bx'),q1=!have.includes('q1');
     b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2><p>Your results are on their way to your inbox.</p>`+
       (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
-      `<p><b>${q1?'The best first step is a private lesson with Alex.':'Ski parallel? Book the camp. Period.'}</b></p>
-<form class="rc-call" novalidate><p><b>Leave your number now.</b> Alex calls you within 72 hours for a 10 minute call, and leaves a voicemail if he misses you.</p>
+      `<p><b>${q1?'Book a private lesson first, right now.':'Ski parallel? Book the camp. Period.'}</b></p>
+<form class="rc-call" novalidate><p><b>Leave your number right now and Alex will call you within 72 hours.</b> It's a 10 minute call${q1?', and he sets up your private lesson on it':''}. If he misses you, he leaves a voicemail.</p>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
 <button class="btn" type="submit">Get my 10 minute call</button><p class="note" role="status">Alex uses your number only for this call.</p></form>`+
-      (q1?'':'<p class="note">Ready now? <a href="/#signup">Book your camp now!</a></p>');
+      (q1?'':'<p class="note">Ready now? <a href="/#signup">Book your camp right now!</a></p>');
     b.scrollTop=0;wire(b);
     const f=b.querySelector('.rc-call'),m=f.querySelector('[role=status]');
     f.onsubmit=async e=>{e.preventDefault();const v=f.elements.phone.value.trim();
@@ -61,7 +61,7 @@
   function step4(q1){
     const b=dlg.querySelector('.bx');
     b.innerHTML=`<h2 id="rc-h">Thanks, Alex will call you</h2><p>Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail. The call takes 10 minutes and covers everything you need to know.</p>`+
-      (q1?'<p>On the call, Alex will help you plan your first private lesson.</p>':'<p>Ready now? You can book today and Alex will still call you.</p><p><a class="btn" href="/#signup">Book your camp now!</a></p>');
+      (q1?'<p>On the call, Alex will help you plan your first private lesson.</p>':'<p>Ready now? You can book today and Alex will still call you.</p><p><a class="btn" href="/#signup">Book your camp right now!</a></p>');
     b.scrollTop=0;wire(b);
   }
   function wire(b){b.querySelectorAll('a[href*="#"]').forEach(a=>a.onclick=()=>dlg.close())}
@@ -77,7 +77,7 @@
   document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href$="#readiness"],a[href$="#heli-ready-check"]');if(l){e.preventDefault();open(true)}});
   if(location.hash==='#readiness'||location.hash==='#heli-ready-check')open(true);
   // small yes 2: right after the manual download, offer the check
-  document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href$="heli-ready-manual.pdf"]');if(l&&!localStorage.getItem(SENT))setTimeout(()=>open(true,'Your manual is downloading. Next, do the 1 minute check to see where to start.'),900)});
+  document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href$="heli-ready-manual.pdf"]');if(l&&!localStorage.getItem(SENT))setTimeout(()=>open(true,'Your manual is downloading. Do the 1 minute checklist right now to see where to start.'),900)});
   // a sent request means never pop up again
   document.addEventListener('submit',e=>{if(e.target.id==='signup'||e.target.id==='callform')localStorage.setItem(SENT,'1')},true);
 })();
