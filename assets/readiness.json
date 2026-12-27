@@ -1,0 +1,12 @@
+{
+  "status": "draft: placeholder questions from the public self check on /how-good-do-you-need-to-be-to-heli-ski/. The camp thread replaces these, and the teach lines, with the final checklist.",
+  "title": "Your heli ski readiness checklist",
+  "intro": "Tick what you can do today, on a normal day. It takes under a minute.",
+  "items": [
+    {"id": "black", "q": "I ski a black run top to bottom without stopping, in control the whole way.", "teach": "Day 1 builds an efficiently stacked stance on steeps, so you stay in control top to bottom."},
+    {"id": "snow", "q": "I link turns in powder, crud and chop, and a change in the snow doesn't stop me.", "teach": "Day 2 takes your stance into powder, crud, chop and wind affected snow."},
+    {"id": "steep", "q": "I stop where I choose on a steep slope, and I can traverse across it.", "teach": "Day 3 works on long, steep off piste pitches, with stops and traverses where you choose."},
+    {"id": "legs", "q": "I ski a full day of big vertical and still ski well on the last run.", "teach": "Day 4 is a big vertical day, so you learn to pace yourself and keep your legs."},
+    {"id": "line", "q": "I follow someone else's line and stay in their track.", "teach": "Every day you ski behind your coach and learn to hold a line, the way heli groups ski."}
+  ]
+}
