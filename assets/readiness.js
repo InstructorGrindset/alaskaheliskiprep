@@ -26,7 +26,7 @@
   function step1(){
     const b=dlg.querySelector('.bx');
     const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    b.innerHTML=`${lead?`<p class="lead-in"><b>${lead}</b></p>`:''}<h2 id="rc-h">${data.title}</h2><p>${data.intro}</p><form novalidate><ul>${data.items.map(i=>`<li><label class="ck"><input type="checkbox" name="${i.id}"> <span>${i.q}</span></label></li>`).join('')}</ul>
+    b.innerHTML=`${lead?`<p class="lead-in"><b>${lead}</b></p>`:''}<h2 id="rc-h">${data.title}</h2><p class="stake"><b>&ldquo;Next year&rdquo; is how people never go.</b></p><p>${data.intro}</p><form novalidate><ul>${data.items.map(i=>`<li><label class="ck"><input type="checkbox" name="${i.id}"> <span>${i.q}</span></label></li>`).join('')}</ul>
 <label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
 <label>When is your trip? (optional)<select name="month"><option value="">Choose</option>${months.map(m=>`<option>${m}</option>`).join('')}<option>Not booked yet</option></select></label>
