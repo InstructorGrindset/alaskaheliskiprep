@@ -30,7 +30,7 @@
 <label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
 <label>When is your trip? (optional)<select name="month"><option value="">Choose</option>${months.map(m=>`<option>${m}</option>`).join('')}<option>Not booked yet</option></select></label>
-<label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Email me my manual, my results and heli ski prep tips. I can unsubscribe any time. <a href="/privacy/">Privacy</a></span></label>
+<label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Alex can email me about my results and send heli ski prep tips. I can unsubscribe any time. <a href="/privacy/">Privacy</a></span></label>
 <button class="btn" type="submit">${data.button}</button><p class="note" role="status"></p></form>`;
     const f=b.querySelector('form'),m=f.querySelector('[role=status]');
     f.onsubmit=async e=>{e.preventDefault();
@@ -44,7 +44,7 @@
   }
   function step3(have){
     const miss=data.items.filter(i=>!have.includes(i.id)),b=dlg.querySelector('.bx'),q1=!have.includes('q1');
-    b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2><p>Your results are on their way to your inbox.</p>`+
+    b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2>`+
       (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
       `<p><b>${q1?'Book a private lesson first, right now.':'Ski parallel? Book the camp. Period.'}</b></p>
 <p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download your free manual right now</a></p>
