@@ -47,9 +47,9 @@
     b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2><p>Your results are on their way to your inbox.</p>`+
       (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
       `<p><b>${q1?'Book a private lesson first, right now.':'Ski parallel? Book the camp. Period.'}</b></p>
-<form class="rc-call" novalidate><p><b>Leave your number right now and Alex will call you within 72 hours.</b> It's a 10 minute call${q1?', and he sets up your private lesson on it':''}. If he misses you, he leaves a voicemail.</p>
+<form class="rc-call" novalidate><p><b>Leave your number right now and get your free Heli Ready Manual.</b> Alex will call you within 72 hours for a 10 minute call${q1?' to set up your private lesson':''}. If he misses you, he leaves a voicemail.</p>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
-<button class="btn" type="submit">Get my 10 minute call</button><p class="note" role="status">Alex uses your number only for this call.</p></form>`+
+<button class="btn" type="submit">Get my manual</button><p class="note" role="status">Alex uses your number only for this call.</p></form>`+
       (q1?'':'<p class="note">Ready now? <a href="/#signup">Book your camp right now!</a></p>');
     b.scrollTop=0;wire(b);
     const f=b.querySelector('.rc-call'),m=f.querySelector('[role=status]');
@@ -60,9 +60,9 @@
   }
   function step4(q1){
     const b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">Thanks, Alex will call you</h2><p>Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail. The call takes 10 minutes and covers everything you need to know.</p>`+
+    b.innerHTML=`<h2 id="rc-h">Here is your manual</h2><p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download the Heli Ready Manual</a></p><p class="note">PDF, 8 pages, 230 KB.</p><p>Alex will call you within 72 hours. If you miss it, he leaves you a voicemail. The call takes 10 minutes and covers everything you need to know.</p>`+
       (q1?'<p>On the call, Alex will help you plan your first private lesson.</p>':'<p>Ready now? You can book today and Alex will still call you.</p><p><a class="btn" href="/#signup">Book your camp right now!</a></p>');
-    b.scrollTop=0;wire(b);
+    b.scrollTop=0;b.querySelectorAll('a[href^="/#"]').forEach(a=>a.onclick=()=>dlg.close());
   }
   function wire(b){b.querySelectorAll('a[href*="#"]').forEach(a=>a.onclick=()=>dlg.close())}
   async function open(force,ld){lead=ld||'';
