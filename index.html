@@ -79,6 +79,12 @@ blockquote cite{font-style:normal;color:var(--soft)}
 .simple{margin:0 0 1.2em;padding-left:1.2em}
 .simple li{margin:.35em 0;color:var(--soft)}
 .cta-row{margin:1.6em 0 0}
+.callbox{max-width:760px}
+.callbox .row{display:flex;gap:16px;flex-wrap:wrap;margin:1em 0}
+.callbox .row label{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-weight:600}
+.callbox input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.callbox .hp{position:absolute;left:-9999px}
+
 .manual-prev img{border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);border-radius:4px;width:100%;height:auto}
 .says+.cta-row{text-align:center}
 .hero .offer{font-weight:600;margin:0 0 1.2em}
@@ -150,7 +156,7 @@ details p{margin:12px 0 0;color:var(--soft)}
   <div class="util"><div class="in"><span>Off piste ski camps in Vail that get your group ready for heli skiing</span>Email Alex: coachalexboss@gmail.com <button type="button" class="copy linkish" data-copy="coachalexboss@gmail.com" aria-label="Copy the email address">Copy</button></div></div>
   <header class="top"><div class="in">
     <a class="logo" href="/" aria-label="Alaska Heli Ski Prep home"><img src="/images/brand/logo.png" width="700" height="318" alt="Alaska Heli Ski Prep logo with a helicopter over mountain peaks"></a>
-    <nav aria-label="Site"><a href="/#camp">The camp</a><a href="/#coaches">Coaches</a><a href="/how-good-do-you-need-to-be-to-heli-ski/">Are you ready?</a><a href="/heli-ski-fitness-plan/">Fitness plan</a><a class="btn" href="/#signup">Book your camp right now!</a></nav>
+    <nav aria-label="Site"><a href="/#camp">The camp</a><a href="/#coaches">Coaches</a><a href="/#readiness">Are you ready?</a><a href="/heli-ski-fitness-plan/">Fitness plan</a><a class="btn" href="/#signup">Book your camp right now!</a></nav>
   </div></header>
 <main id="main">
 <div class="hero">
@@ -328,6 +334,20 @@ details p{margin:12px 0 0;color:var(--soft)}
   </div>
 </div></section>
 
+<section id="call"><div class="in callbox">
+  <h2>Everything you need to know in a 10 minute call.</h2>
+  <p>Not ready yet? Leave your number right now and Alex will call you within 72 hours. If he misses you, he leaves a voicemail.</p>
+  <form id="callform" novalidate>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="row">
+      <label>First name (optional)<input name="name" autocomplete="given-name" maxlength="60"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
+    </div>
+    <button class="btn" type="submit">Get my 10 minute call</button>
+    <p class="note" id="call-msg" role="status">Alex uses your number only for this call. <a href="/privacy/">Privacy</a></p>
+  </form>
+</div></section>
+
 <section><div class="in news">
   <h2 style="margin:0">Sign up to our newsletter</h2>
   <form class="capture" novalidate>
@@ -364,6 +384,24 @@ details p{margin:12px 0 0;color:var(--soft)}
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d24551249058441980529202c2dbb9a0"}'></script>
   <script src="/assets/capture.js?v=3" defer></script>
+  <script>
+  {
+    const EP='https://script.google.com/macros/s/AKfycbwkKleThIxTpsrwoYxVoLYaksC65hlq7hMRcPr4X2yDtT1X_Ts65dso-YA1tgdcQbHUjQ/exec';
+    const f=document.getElementById('callform'),msg=document.getElementById('call-msg');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=new FormData(f),ph=f.elements.phone,v=String(d.get('phone')||'').trim();
+      ph.removeAttribute('aria-invalid');
+      if(!/^[0-9+().\-\s]{7,30}$/.test(v)||v.replace(/\D/g,'').length<7){ph.setAttribute('aria-invalid','true');ph.focus();msg.textContent='Enter a phone number Alex can call.';return}
+      d.append('kind','call');
+      const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending';
+      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.innerHTML='<h3>Thanks, Alex will call you</h3><p class="done">Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail.</p>';return}
+      catch(err){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will call you.'}
+      finally{b.disabled=false}
+    });
+  }
+  </script>
+  <script src="/assets/readiness.js" defer></script>
   <script src="/assets/contact.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+ "status": "Camp thread v2 (Dec 27, Alex's line edits). Result emails stay off until Alex approves.",
+ "title": "Are you heli ready? Take the 1 minute check",
+ "intro": "Tick what you can do today, not on your best day.",
+ "button": "Send me my manual",
+ "items": [
+  {
+   "id": "q1",
+   "q": "I ski parallel on blue square runs.",
+   "teach": "We'll make parallel skiing your habit."
+  },
+  {
+   "id": "q2",
+   "q": "I ski a black diamond run without stopping.",
+   "teach": "We'll fix the way you stand on your skis, so your legs don't get tired as fast."
+  },
+  {
+   "id": "q3",
+   "q": "I can stop anywhere I want on a steep slope.",
+   "teach": "We'll make steep feel calm."
+  },
+  {
+   "id": "q4",
+   "q": "I keep my rhythm in ungroomed terrain.",
+   "teach": "We'll make bad snow feel normal."
+  },
+  {
+   "id": "q5",
+   "q": "I link turns in powder and love it.",
+   "teach": "We'll show you how to ski powder, so you're ready when it snows."
+  },
+  {
+   "id": "q6",
+   "q": "I can ski 25,000 vertical feet on variable terrain, and my last run is as good as my first.",
+   "teach": "We'll teach you to pace a big day."
+  },
+  {
+   "id": "q7",
+   "q": "I do easy cardio 3 times a week.",
+   "teach": "We'll give you a 6 week fitness plan."
+  }
+ ]
+}
