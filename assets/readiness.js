@@ -30,7 +30,7 @@
 <label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
 <label>When is your trip? (optional)<select name="month"><option value="">Choose</option>${months.map(m=>`<option>${m}</option>`).join('')}<option>Not booked yet</option></select></label>
-<label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Email me my manual, my results and heli ski prep tips. I can unsubscribe any time. <a href="/privacy/">Privacy</a></span></label>
+<label class="ck note"><input type="checkbox" name="consent" value="yes"> <span>Alex can email me about my results and send heli ski prep tips. I can unsubscribe any time. <a href="/privacy/">Privacy</a></span></label>
 <button class="btn" type="submit">${data.button}</button><p class="note" role="status"></p></form>`;
     const f=b.querySelector('form'),m=f.querySelector('[role=status]');
     f.onsubmit=async e=>{e.preventDefault();
@@ -44,10 +44,11 @@
   }
   function step3(have){
     const miss=data.items.filter(i=>!have.includes(i.id)),b=dlg.querySelector('.bx'),q1=!have.includes('q1');
-    b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2><p>Your results are on their way to your inbox.</p>`+
+    b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2>`+
       (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
       `<p><b>${q1?'Book a private lesson first, right now.':'Ski parallel? Book the camp. Period.'}</b></p>
-<form class="rc-call" novalidate><p><b>Leave your number right now and Alex will call you within 72 hours.</b> It's a 10 minute call${q1?', and he sets up your private lesson on it':''}. If he misses you, he leaves a voicemail.</p>
+<p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download your free manual right now</a></p>
+<form class="rc-call" novalidate><p><b>Leave your number right now.</b> Alex will call you within 72 hours for a 10 minute call${q1?' to set up your private lesson':''}. If he misses you, he leaves a voicemail. Everything you need to know in a 10 minute call.</p>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
 <button class="btn" type="submit">Get my 10 minute call</button><p class="note" role="status">Alex uses your number only for this call.</p></form>`+
       (q1?'':'<p class="note">Ready now? <a href="/#signup">Book your camp right now!</a></p>');
@@ -60,9 +61,9 @@
   }
   function step4(q1){
     const b=dlg.querySelector('.bx');
-    b.innerHTML=`<h2 id="rc-h">Thanks, Alex will call you</h2><p>Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail. The call takes 10 minutes and covers everything you need to know.</p>`+
+    b.innerHTML=`<h2 id="rc-h">Your number is in</h2><p>Alex will call you within 72 hours. If you miss it, he leaves you a voicemail. The call takes 10 minutes and covers everything you need to know.</p><p class="note">Your manual: <a href="/downloads/heli-ready-manual.pdf" download>download it right now</a> (PDF, only 8 pages).</p>`+
       (q1?'<p>On the call, Alex will help you plan your first private lesson.</p>':'<p>Ready now? You can book today and Alex will still call you.</p><p><a class="btn" href="/#signup">Book your camp right now!</a></p>');
-    b.scrollTop=0;wire(b);
+    b.scrollTop=0;b.querySelectorAll('a[href^="/#"]').forEach(a=>a.onclick=()=>dlg.close());
   }
   function wire(b){b.querySelectorAll('a[href*="#"]').forEach(a=>a.onclick=()=>dlg.close())}
   async function open(force,ld){lead=ld||'';
