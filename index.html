@@ -371,6 +371,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     f.addEventListener('submit',async e=>{
       e.preventDefault();
       const d=new FormData(f);
+      d.append('from',window.ahspFrom||'');
       const em=f.elements.email,cb=f.elements.consent;
       em.removeAttribute('aria-invalid');cb.removeAttribute('aria-invalid');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim())){em.setAttribute('aria-invalid','true');em.focus();msg.textContent='Enter a valid email.';return}
@@ -382,8 +383,9 @@ details p{margin:12px 0 0;color:var(--soft)}
     });
   }
   </script>
+  <script src="/assets/track.js" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d24551249058441980529202c2dbb9a0"}'></script>
-  <script src="/assets/capture.js?v=3" defer></script>
+  <script src="/assets/capture.js?v=4" defer></script>
   <script>
   {
     const EP='https://script.google.com/macros/s/AKfycbwkKleThIxTpsrwoYxVoLYaksC65hlq7hMRcPr4X2yDtT1X_Ts65dso-YA1tgdcQbHUjQ/exec';
@@ -393,7 +395,7 @@ details p{margin:12px 0 0;color:var(--soft)}
       const d=new FormData(f),ph=f.elements.phone,v=String(d.get('phone')||'').trim();
       ph.removeAttribute('aria-invalid');
       if(!/^[0-9+().\-\s]{7,30}$/.test(v)||v.replace(/\D/g,'').length<7){ph.setAttribute('aria-invalid','true');ph.focus();msg.textContent='Enter a phone number Alex can call.';return}
-      d.append('kind','call');
+      d.append('from',window.ahspFrom||'');d.append('kind','call');
       const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending';
       try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.innerHTML='<h3>Thanks, Alex will call you</h3><p class="done">Expect a call within 72 hours. If you miss it, Alex leaves you a voicemail.</p>';return}
       catch(err){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will call you.'}
