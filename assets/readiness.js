@@ -47,7 +47,7 @@
     b.innerHTML=`<h2 id="rc-h">Here's what we'll work on</h2>`+
       (miss.length?`<ul>${miss.map(i=>`<li>${i.teach}</li>`).join('')}</ul>`:'<p>You ticked every box. You bring the dream, and we bring the plan.</p>')+
       `<p><b>${q1?'Book a private lesson first, right now.':'Ski parallel? Book the camp. Period.'}</b></p>
-<p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download your free manual right now</a></p>
+<p style="margin-bottom:.3em"><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download your dream right now</a></p><p class="note" style="margin-top:0">It&rsquo;s our free 8 page manual, as a PDF.</p>
 <form class="rc-call" novalidate><p><b>Leave your number right now.</b> Alex will call you within 72 hours for a 10 minute call${q1?' to set up your private lesson':''}. If he misses you, he leaves a voicemail. Everything you need to know in a 10 minute call.</p>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
 <button class="btn" type="submit">Get my 10 minute call</button><p class="note" role="status">Alex uses your number only for this call.</p></form>`+
