@@ -39,7 +39,7 @@
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Enter a valid email.';f.elements.email.focus();return}
       if(!f.elements.consent.checked){m.textContent='Tick the box so Alex can email you.';return}
       const have=data.items.filter(i=>f.elements[i.id].checked).map(i=>i.id),miss=data.items.filter(i=>!have.includes(i.id)).map(i=>i.id);
-      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'readiness',name:first,email:em,month:f.elements.month.value,consent:'yes',have:have.join(','),miss:miss.join(','),page:location.pathname})})}catch(err){}
+      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'readiness',name:first,email:em,month:f.elements.month.value,consent:'yes',have:have.join(','),miss:miss.join(','),page:location.pathname,from:window.ahspFrom||''})})}catch(err){}
       localStorage.setItem(SENT,'1');step3(have)};
   }
   function step3(have){
@@ -55,7 +55,7 @@
     const f=b.querySelector('.rc-call'),m=f.querySelector('[role=status]');
     f.onsubmit=async e=>{e.preventDefault();const v=f.elements.phone.value.trim();
       if(!/^[0-9+().\-\s]{7,30}$/.test(v)||v.replace(/\D/g,'').length<7){m.textContent='Enter a phone number Alex can call.';f.elements.phone.focus();return}
-      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'call',name:first,phone:v})})}catch(err){}
+      try{await fetch(EP,{method:'POST',mode:'no-cors',body:new URLSearchParams({kind:'call',name:first,phone:v,from:window.ahspFrom||''})})}catch(err){}
       step4(q1)};
   }
   function step4(q1){
@@ -72,7 +72,8 @@
   }
   // halfway trigger
   const onScroll=()=>{const h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>=.5){removeEventListener('scroll',onScroll);open(false)}};
-  addEventListener('scroll',onScroll,{passive:true});
+  // a link straight to the manual jumps past halfway: let the visitor get the manual first, the download opens the check
+  if(location.hash!=='#manual')addEventListener('scroll',onScroll,{passive:true});
   // link trigger
   document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href$="#readiness"],a[href$="#heli-ready-check"]');if(l){e.preventDefault();open(true)}});
   if(location.hash==='#readiness'||location.hash==='#heli-ready-check')open(true);

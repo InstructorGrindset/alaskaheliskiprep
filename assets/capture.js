@@ -12,7 +12,7 @@
       em.removeAttribute('aria-invalid');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){em.setAttribute('aria-invalid','true');em.focus();msg.textContent='Enter a valid email.';return}
       if(f.elements.website&&f.elements.website.value)return;
-      var d=new URLSearchParams({email:v,consent:'yes',group:'Newsletter',when:'Newsletter from '+location.pathname+(talk?'?talk='+talk:''),name:''});
+      var d=new URLSearchParams({email:v,consent:'yes',group:'Newsletter',when:'Newsletter from '+location.pathname+(talk?'?talk='+talk:''),name:'',from:window.ahspFrom||''});
       btn.disabled=true;msg.textContent='Sending';
       fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d}).then(function(){
         f.innerHTML='<p class="capture-done"><b>You\'re signed up.</b> Watch your inbox for our newsletter from coachalexboss@gmail.com.</p>';
