@@ -4,8 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
   <link rel="preload" as="image" href="/images/home/hero.jpg">
   <title>Alaska Heli Ski Prep | Heli Ski Training Camp in Vail, Colorado</title>
   <meta name="description" content="Get your group ready for your Alaska heli ski trip. A private 4 to 6 day off piste camp in Vail, Colorado for your crew, family or club: steeps, powder and big vertical days, in pods of six at most." />
@@ -68,7 +70,8 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .coach img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:6px}
 .coach h3{margin-top:18px}
 .coach p{color:var(--soft)}
-@media(max-width:760px){.coaches{grid-template-columns:minmax(0,1fr)}}
+.swipe-hint{display:none;color:var(--soft);font-size:.9rem;margin:-4px 0 12px}
+@media(max-width:760px){.coaches{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px;-webkit-overflow-scrolling:touch}.coach{flex:0 0 84%;scroll-snap-align:start}.swipe-hint{display:block}}
 blockquote{margin:0;text-align:center;max-width:760px;margin-inline:auto}
 blockquote p{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;line-height:1.4}
 blockquote cite{font-style:normal;color:var(--soft)}
@@ -132,7 +135,7 @@ details p{margin:12px 0 0;color:var(--soft)}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
    {"@type":"WebSite","@id":"https://alaskaheliskiprep.com/#website","url":"https://alaskaheliskiprep.com/","name":"Alaska Heli Ski Prep","inLanguage":"en","publisher":{"@id":"https://alaskaheliskiprep.com/#org"}},
-   {"@type":"Organization","@id":"https://alaskaheliskiprep.com/#org","name":"Alaska Heli Ski Prep","slogan":"Alaska Heli Ski Prep. Make your Heli Ski Dream Come True","url":"https://alaskaheliskiprep.com/","logo":"https://alaskaheliskiprep.com/favicon-192.png","image":"https://alaskaheliskiprep.com/images/share.jpg","email":"coachalexboss@gmail.com","description":"Off piste training camps in Vail, Colorado that get skiers ready for Alaska heli ski trips.","areaServed":{"@type":"Place","name":"Vail, Colorado"},"founder":{"@id":"https://coachalexboss.com/#person"},"sameAs":["https://coachalexboss.com/"]},
+   {"@type":"Organization","@id":"https://alaskaheliskiprep.com/#org","name":"Alaska Heli Ski Prep","slogan":"Alaska Heli Ski Prep. Make your Heli Ski Dream Come True","url":"https://alaskaheliskiprep.com/","logo":"https://alaskaheliskiprep.com/favicon-512.png","image":"https://alaskaheliskiprep.com/images/share.jpg","email":"coachalexboss@gmail.com","description":"Off piste training camps in Vail, Colorado that get skiers ready for Alaska heli ski trips.","areaServed":{"@type":"Place","name":"Vail, Colorado"},"founder":{"@id":"https://coachalexboss.com/#person"},"sameAs":["https://coachalexboss.com/"]},
    {"@type":"Person","@id":"https://coachalexboss.com/#person","name":"Alexandre Boss","givenName":"Alexandre","familyName":"Boss","alternateName":["Alex Boss","Coach Alex Boss","Coach Alexandre Boss"],"sameAs":["https://coachalexboss.com/","https://www.linkedin.com/in/%E2%9D%86alexandre-boss-161348264/","https://www.instagram.com/ohgoody/","https://www.youtube.com/@InstructorGrindset"],"jobTitle":"Ski Instructor and Ski Coach","url":"https://coachalexboss.com/"},
    {"@type":"Person","name":"Vaughn Stoufflet","jobTitle":"Ski Instructor and Ski Coach","worksFor":{"@id":"https://alaskaheliskiprep.com/#org"}},
    {"@type":"Service","@id":"https://alaskaheliskiprep.com/#camp","name":"Alaska Heli Ski Prep camp","serviceType":"Heli ski training camp","description":"A 4 or 6 day off piste efficiency camp: stacked stance on steeps, variable snow, off piste and steeps, and a big vertical day, filmed so you can see your progress.","provider":{"@id":"https://alaskaheliskiprep.com/#org"},"areaServed":{"@type":"Place","name":"Vail, Colorado"},"audience":{"@type":"PeopleAudience","audienceType":"Parallel skiers planning a heli or cat ski trip"}},
@@ -150,10 +153,10 @@ details p{margin:12px 0 0;color:var(--soft)}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="util"><div class="in"><span>Off piste ski camps in Vail that get your group ready for heli skiing</span><a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Ski%20Prep%20question">Email Alex: coachalexboss@gmail.com</a></div></div>
+  <div class="util"><div class="in"><span>Off piste ski camps in Vail that get your group ready for heli skiing</span>Email Alex: coachalexboss@gmail.com <button type="button" class="copy linkish" data-copy="coachalexboss@gmail.com" aria-label="Copy the email address">Copy</button></div></div>
   <header class="top"><div class="in">
     <a class="logo" href="/" aria-label="Alaska Heli Ski Prep home"><img src="/images/brand/logo.png" width="700" height="318" alt="Alaska Heli Ski Prep logo with a helicopter over mountain peaks"></a>
-    <nav aria-label="Site"><a href="/#camp">The camp</a><a href="/#coaches">Coaches</a><a href="/how-good-do-you-need-to-be-to-heli-ski/">Are you ready?</a><a href="/heli-ski-fitness-plan/">Fitness plan</a><a class="btn" href="/#signup">Book your camp right now!</a></nav>
+    <nav aria-label="Site"><a href="/#camp">The camp</a><a href="/#coaches">Coaches</a><a href="/#readiness">Are you ready?</a><a href="/heli-ski-fitness-plan/">Fitness plan</a><a class="btn" href="/#signup">Book your camp right now!</a></nav>
   </div></header>
 <main id="main">
 <div class="hero">
@@ -162,7 +165,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     <p class="lead">You have pictured your first heli run. Let's get you ready for it.</p>
     <p class="offer">We run 4 or 6 day off piste ski camps in Vail, Colorado. Alex or Vaughn will coach your group privately, in pods of up to six.</p>
     <div class="acts"><a class="btn" href="#signup">Book your camp right now!</a></div>
-    <p class="next-line">Tell us about your group in about a minute. Alex will email you a camp plan and a price.</p>
+    <p class="next-line">Tell us about your group in about a minute. Alex will email you a camp plan and a price estimate.</p>
     <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
   </div>
   <figure><img fetchpriority="high" src="/images/home/hero.jpg" width="895" height="1081" alt="A skier stands on a snowy summit with arms raised as the sun sets behind the peaks"></figure>
@@ -190,6 +193,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     <p><b>Ski parallel? Book the camp. Period.</b> You're closer to heli skiing than you think.</p>
     <p>Still unsure? Alex and Vaughn will ski with you, see where you are and coach you, so you don't spend your heli ski holiday on the learning curve.</p>
     <p class="cta-row"><a class="btn" href="#signup">Book your camp right now!</a></p>
+    <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
   </div>
 </div></section>
 
@@ -219,7 +223,7 @@ details p{margin:12px 0 0;color:var(--soft)}
 
 <section id="camp"><div class="in">
   <h2 id="days-h">The camp gets you heli ready in four days</h2>
-  <p style="max-width:44em;color:var(--soft)">Every day has one focus. Our holistic training program includes video analysis on day 1 and day 4, so you can see your progress. For the full program, you can add days 5 and 6 for more vertical and more terrain.</p>
+  <p style="max-width:44em;color:var(--soft)">Every day has one focus. Our holistic training program includes video analysis on day 1 and day 4, so you can see your progress. You can add extra days 5 and 6 for more vertical and more terrain.</p>
   <ol class="steps">
     <li><h3>Learn an efficiently stacked stance on steeper blue and black terrain</h3><p><b>What you will learn.</b> An efficiently stacked stance, so your skeleton carries the load and your quads don't burn out on long, steep pitches.</p><p><b>How you will do it.</b> You will ski steep blue and black runs in the Back Bowls. Your coach will film you in the morning to set your starting point, then show you how to keep your hips over your feet and your upper body quiet and facing down the hill. You will practice one pitch at a time with feedback after each run, and move to steeper terrain once your stance holds.</p></li>
     <li><h3>Stay balanced in variable snow</h3><p><b>What you will learn.</b> To stay balanced and in control in powder, crud, chop and wind affected snow, whatever the snow does under you.</p><p><b>How you will do it.</b> Your coach will pick runs in the Back Bowls where the snow changes often, so you get many chances to adapt in a single run. You will follow your coach's line and keep your weight centered and a steady rhythm from one turn to the next as the snow shifts.</p></li>
@@ -227,16 +231,18 @@ details p{margin:12px 0 0;color:var(--soft)}
     <li><h3>Pace yourself through a big day</h3><p><b>What you will learn.</b> To pace a big day of vertical, and to see how far your skiing has come since day 1.</p><p><b>How you will do it.</b> You will ski ungroomed, top to bottom runs across the Back Bowls and build toward 25,000 vertical feet, keeping your effort steady in heart rate zone 2. Your coach will film you again to compare with day 1, and you will talk through what to keep working on before your trip.</p></li>
   </ol>
   <p class="cta-row"><a class="btn" href="#signup">Book your camp right now!</a></p>
+  <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
 </div></section>
 
 <div class="wide">
   <img loading="lazy" decoding="async" src="/images/home/peaks.jpg" width="1512" height="1209" alt="Snowy peaks and tree covered slopes under a grey sky">
-  <div class="cap"><div class="in"><h2>You will arrive at your heli trip ready to ski the terrain you came for.</h2></div></div>
+  <div class="cap"><div class="in"><h2>You will arrive at your dream heli trip ready to ski the terrain you came for.</h2></div></div>
 </div>
 
 <section id="coaches"><div class="in">
   <h2 id="coach-h">Your coaches</h2>
   <p class="coach-lede">You bring the dream. Alex and Vaughn bring the plan and the coaching that get you there.</p>
+  <p class="swipe-hint" aria-hidden="true">Swipe to meet Vaughn.</p>
   <div class="coaches">
     <div class="coach">
       <img loading="lazy" decoding="async" src="/images/home/alex.jpg" width="800" height="970" alt="Portrait of Coach Alex Boss smiling in a helmet and goggles">
@@ -251,11 +257,12 @@ details p{margin:12px 0 0;color:var(--soft)}
   </div>
   <h3 class="aw-h">Coach Alex's awards</h3>
   <ul class="awards" aria-label="Coach Alex Boss awards and credentials">
-    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>PSIA-AASI Freestyle Specialist 3</b>One of 28 Freestyle Specialist 3 holders out of about 34,000 PSIA-AASI members, plus alpine and children's certifications</span></li>
+    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>PSIA-AASI Freestyle Specialist 3</b>One of 28 Freestyle Specialist 3 holders out of about 34,000 PSIA-AASI members, plus PSIA-AASI Alpine and Children's Specialist certifications</span></li>
     <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>Competitive freeride coach</b>At the legendary Expedition Kirkwood freeride school</span></li>
-    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>Kirkwood Biggest Boss award</b>Its first and only recipient</span></li>
+    <li><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2l2.5 6M16 2l-2.5 6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></svg><span><b>Kirkwood's Biggest Boss award</b>Its first and only recipient</span></li>
   </ul>
   <p class="cta-row"><a class="btn" href="#signup">Book your camp right now!</a></p>
+  <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -265,6 +272,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     <blockquote><p>"No teacher or coach that she has ever had takes as much time to develop relationships with the athletes as he does."</p><cite>Parent of a youth racer Alex coached</cite></blockquote>
   </div>
   <p class="cta-row"><a class="btn" href="#signup">Book your camp right now!</a></p>
+  <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
 </div></section>
 
 <section id="faq"><div class="in faq">
@@ -275,27 +283,29 @@ details p{margin:12px 0 0;color:var(--soft)}
             <details><summary>Is the camp only for Alaska trips?</summary><p>Your skills carry over to any heli or cat ski trip, in Alaska, British Columbia or anywhere with big, steep, untracked terrain.</p></details>
             <details><summary>Can you bring your own group?</summary><p>Yes, and that's the best way to do it. Bring your crew, your family or your club, from under six to over twelve. Your group skis in pods of six at most, on your dates. Coming on your own or as two? We match you with skiers at your level.</p></details>
             <p class="cta-row"><a class="btn" href="#signup">Book your camp right now!</a></p>
+            <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
           </div></section>
 
 <section id="plan" class="band"><div class="in two" style="align-items:start">
   <div>
-    <h2>Book your camp</h2>
-    <p>Bring your crew, your family or your club, any size. Camps run January through April, scheduled around you. You can choose 4 days or the full 6 day program.</p>
+    <h2>Book your 4 day camp</h2>
+    <p>Bring your crew, your family or your club, any size. Camps run January through April, scheduled around you. You ski 4 days with your coach, and you can add extra days 5 and 6.</p>
     <p><b>Book your camp now! Make your dream come true now, so you don't die enraged with regret.</b> It starts with the short form here.</p>
     <p><b>Your booking comes in four small steps.</b></p>
     <ol class="next" aria-label="Your plan in four small steps">
       <li><b>1. Tell us about your group.</b> Use the form here. It takes about a minute, and only your email is required.</li>
-      <li><b>2. Get your plan by email.</b> Alex emails you personally with a camp plan, your pods and a price.</li>
+      <li><b>2. Get your plan by email.</b> Alex emails you personally with a camp plan, your pods and a price estimate.</li>
       <li><b>3. Ski your camp in Vail.</b> You will pick your dates and ski 4 or 6 days with Alex or Vaughn. Your on snow days are Vail Ski &amp; Snowboard School private lessons.</li>
-      <li><b>4. Go heli skiing ready.</b> You will arrive at your heli trip ready to ski the terrain you came for.</li>
+      <li><b>4. Go heli skiing ready.</b> Picture it. The helicopter lifts away and an untouched run drops off below your skis. Your legs feel strong, you know exactly how to ski it, and you ski with your group instead of holding it back. This is the trip you dreamed about, and you get to enjoy every run of it.</li>
     </ol>
-    <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check</a> and get the Heli Ready Manual.</p>
-    <p><b>Contact us now!</b> Have a question first? Email Alex and he replies personally: <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Ski%20Prep%20question">coachalexboss@gmail.com</a></p>
-    <p class="share">Planning with friends? <a href="mailto:?subject=Heli%20ski%20prep%20camp%20in%20Vail&amp;body=Thought%20of%20you%20for%20this%3A%20https%3A%2F%2Falaskaheliskiprep.com%2F">Send them this page</a>.</p>
+    <p class="quiet"><a href="#readiness">Not ready yet? Take the free readiness check.</a></p>
+    <p class="quiet"><a href="#manual">Get the free Heli Ready Manual</a>, the technical manual of what we teach at camp.</p>
+    <p><b>Contact us now!</b> Have a question first? Email Alex and he replies personally: coachalexboss@gmail.com <button type="button" class="copy linkish" data-copy="coachalexboss@gmail.com" aria-label="Copy the email address">Copy</button></p>
+    <p class="share">Planning with friends? <button type="button" class="share linkish" data-url="https://alaskaheliskiprep.com/">Send them this page</button>.</p>
   </div>
   <form class="signup" id="signup" novalidate>
             <h3>Tell us about your group</h3>
-            <p class="note" style="margin:0">It takes about a minute. Alex emails you a camp plan and a price for your group.</p>
+            <p class="note" style="margin:0">It takes about a minute. Alex emails you a camp plan and a price estimate for your group.</p>
             <div class="fields">
               <label>Name<input name="name" autocomplete="name" maxlength="120"></label>
               <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
@@ -309,18 +319,18 @@ details p{margin:12px 0 0;color:var(--soft)}
           </form>
 </div></section>
 
-<section id="manual" class="band"><div class="in two" style="align-items:center">
-  <figure class="manual-prev"><a href="#readiness"><img loading="lazy" decoding="async" src="/images/home/manual-preview.jpg" width="720" height="578" alt="Page 1 of The Heli Ready Manual, with the introduction and Part 1, Stand"></a></figure>
+<section id="manual" class="band"><span id="readiness"></span><div class="in two" style="align-items:center">
+  <figure class="manual-prev"><a href="/downloads/heli-ready-manual.pdf"><img loading="lazy" decoding="async" src="/images/home/manual-preview.jpg" width="720" height="578" alt="Page 1 of The Heli Ready Manual, with the introduction and Part 1, Stand"></a></figure>
   <div>
     <h2>The Heli Ready Manual</h2>
-    <p>This is the technical manual of what we teach at camp: how to stand, turn, adapt to any snow and last through a big day. Read it before your trip and you will know exactly what a heli day asks of you.</p>
+    <p>This is the technical manual of what we teach at camp: how to stand, turn and adapt to any snow, and how to endure and thrive on ungroomed terrain as you build toward 25,000 vertical feet in a day. Read it before your trip and you will know exactly what a heli day asks of you.</p>
     <ul class="simple">
-      <li>Written by Coach Alex Boss, PSIA-AASI Freestyle Specialist 3, with 12 years of teaching skiing.</li>
-      <li>8 pages, PDF, 230 KB. Last updated December 27, 2026.</li>
-      <li>Free. Do the 1 minute checklist, leave your number, and download it straight from alaskaheliskiprep.com.</li>
+      <li>Written by Coach Alex Boss, PSIA-AASI Freestyle Specialist 3, with 15 seasons of teaching skiing.</li>
+      <li>It's only 8 pages. PDF, 230 KB. Last updated December 27, 2026.</li>
+      <li>Free, with no sign up. It downloads straight from alaskaheliskiprep.com.</li>
     </ul>
-    <p><a class="btn" href="#readiness">Get our free manual right now</a></p>
-    <p class="quiet">Questions about the manual? Email <a href="mailto:coachalexboss@gmail.com?subject=Heli%20Ready%20Manual">coachalexboss@gmail.com</a>. <a href="/privacy/">Privacy</a></p>
+    <p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download our free manual right now</a></p>
+    <p class="quiet">Questions about the manual? Email coachalexboss@gmail.com <button type="button" class="copy linkish" data-copy="coachalexboss@gmail.com" aria-label="Copy the email address">Copy</button>. <a href="/privacy/">Privacy</a></p>
   </div>
 </div></section>
 
@@ -351,7 +361,7 @@ details p{margin:12px 0 0;color:var(--soft)}
     <div><img src="/images/brand/logo-white.png" width="700" height="318" alt="Alaska Heli Ski Prep" loading="lazy"><p>Alaska Heli Ski Prep. Make your Heli Ski Dream Come True</p></div>
     <div><h3>The camp</h3><ul><li><a href="/#camp">What you'll do</a></li><li><a href="/#coaches">Your coaches</a></li><li><a href="/#faq">Questions</a></li><li><a href="/#plan">Plan your camp</a></li></ul></div>
     <div><h3>Guides</h3><ul><li><a href="/how-good-do-you-need-to-be-to-heli-ski/">How good do you need to be?</a></li><li><a href="/heli-ski-fitness-plan/">Heli ski fitness plan</a></li><li><a href="/alaska-heli-skiing-guide/">Alaska heli skiing regions</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-    <p class="legal">© 2026 Alaska Heli Ski Prep · Led by <a href="https://coachalexboss.com/">Coach Alex Boss</a> · <a href="mailto:coachalexboss@gmail.com?subject=Alaska%20Heli%20Ski%20Prep">coachalexboss@gmail.com</a> · Vail, Colorado<br>Not an official Vail Resorts site. Vail is a trademark of Vail Trademarks, Inc.</p>
+    <p class="legal">© 2026 Alaska Heli Ski Prep · Led by <a href="https://coachalexboss.com/">Coach Alex Boss</a> · coachalexboss@gmail.com <button type="button" class="copy linkish" data-copy="coachalexboss@gmail.com" aria-label="Copy the email address">Copy</button> · Vail, Colorado<br>Not an official Vail Resorts site. Vail is a trademark of Vail Trademarks, Inc.</p>
   </div></footer>
   <script>
   {
@@ -365,12 +375,8 @@ details p{margin:12px 0 0;color:var(--soft)}
       em.removeAttribute('aria-invalid');cb.removeAttribute('aria-invalid');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim())){em.setAttribute('aria-invalid','true');em.focus();msg.textContent='Enter a valid email.';return}
       if(d.get('consent')!=='yes'){cb.setAttribute('aria-invalid','true');cb.focus();msg.textContent='Tick the box so Alex can email you.';return}
-      if(!ENDPOINT){
-        const body=`Please add me to the Alaska Heli Ski Prep waitlist.\n\nName: ${d.get('name')||''}\nEmail: ${d.get('email')||''}\nGroup size: ${d.get('group')||''}\nDates: ${d.get('when')||''}`;
-        location.href='mailto:coachalexboss@gmail.com?subject='+encodeURIComponent('Alaska Heli Ski Prep waitlist')+'&body='+encodeURIComponent(body);
-        msg.textContent='Your email app should open. Press send to join.';return}
       const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Sending';
-      try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.reset();f.innerHTML='<h3>Thanks, your booking request is in</h3><p class="done">Alex will email you personally with a camp plan and a price for your group. Watch your inbox for a message from coachalexboss@gmail.com.</p>';return}
+      try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.reset();f.innerHTML='<h3>Thanks, your booking request is in</h3><p class="done">Alex will email you personally with a camp plan and a price estimate for your group. Watch your inbox for a message from coachalexboss@gmail.com.</p>';return}
       catch(err){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will add you.'}
       finally{btn.disabled=false}
     });
@@ -396,5 +402,6 @@ details p{margin:12px 0 0;color:var(--soft)}
   }
   </script>
   <script src="/assets/readiness.js" defer></script>
+  <script src="/assets/contact.js" defer></script>
 </body>
 </html>

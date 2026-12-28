@@ -70,3 +70,6 @@ ul,ol{margin:0 0 1em;padding-left:22px}li{margin:6px 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .capture-done{margin:0}
 .capture-msg:empty{display:none}
+button.linkish{font:inherit;background:none;border:0;padding:0 2px;color:var(--blue,#1b5e9c);text-decoration:underline;cursor:pointer}
+.util button.linkish,.sitefoot button.linkish{color:inherit}
+.quiet{margin:.8em 0 0;font-size:.95rem}
