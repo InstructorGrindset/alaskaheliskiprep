@@ -315,10 +315,10 @@ details p{margin:12px 0 0;color:var(--soft)}
   <figure class="manual-prev"><a href="/downloads/heli-ready-manual.pdf"><img loading="lazy" decoding="async" src="/images/home/manual-preview.jpg" width="720" height="578" alt="Page 1 of The Heli Ready Manual, with the introduction and Part 1, Stand"></a></figure>
   <div>
     <h2>The Heli Ready Manual</h2>
-    <p>This is the technical manual of what we teach at camp: how to stand, turn, adapt to any snow and last through a big day. Read it before your trip and you will know exactly what a heli day asks of you.</p>
+    <p>This is the technical manual of what we teach at camp: how to stand, turn and adapt to any snow, and how to endure and thrive on ungroomed terrain as you build toward 25,000 vertical feet in a day. Read it before your trip and you will know exactly what a heli day asks of you.</p>
     <ul class="simple">
       <li>Written by Coach Alex Boss, PSIA-AASI Freestyle Specialist 3, with 12 years of teaching skiing.</li>
-      <li>8 pages, PDF, 230 KB. Last updated December 27, 2026.</li>
+      <li>It's only 8 pages. PDF, 230 KB. Last updated December 27, 2026.</li>
       <li>Free, with no sign up. It downloads straight from alaskaheliskiprep.com.</li>
     </ul>
     <p><a class="btn" href="/downloads/heli-ready-manual.pdf" download>Download our free manual right now</a></p>
@@ -353,10 +353,6 @@ details p{margin:12px 0 0;color:var(--soft)}
       em.removeAttribute('aria-invalid');cb.removeAttribute('aria-invalid');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim())){em.setAttribute('aria-invalid','true');em.focus();msg.textContent='Enter a valid email.';return}
       if(d.get('consent')!=='yes'){cb.setAttribute('aria-invalid','true');cb.focus();msg.textContent='Tick the box so Alex can email you.';return}
-      if(!ENDPOINT){
-        const body=`Please add me to the Alaska Heli Ski Prep waitlist.\n\nName: ${d.get('name')||''}\nEmail: ${d.get('email')||''}\nGroup size: ${d.get('group')||''}\nDates: ${d.get('when')||''}`;
-        location.href='mailto:coachalexboss@gmail.com?subject='+encodeURIComponent('Alaska Heli Ski Prep waitlist')+'&body='+encodeURIComponent(body);
-        msg.textContent='Your email app should open. Press send to join.';return}
       const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Sending';
       try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.reset();f.innerHTML='<h3>Thanks, your booking request is in</h3><p class="done">Alex will email you personally with a camp plan and a price estimate for your group. Watch your inbox for a message from coachalexboss@gmail.com.</p>';return}
       catch(err){msg.textContent='Something went wrong. Email coachalexboss@gmail.com and Alex will add you.'}
